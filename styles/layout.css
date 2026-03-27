@@ -13,6 +13,19 @@ main {
   & .main-container {
     max-width: 33rem;
     margin-left: auto;
+
+  }
+
+  & .back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  & .h1 {
+    font: 600 24px/125% var(--font-family);
+    margin-bottom: 8px
   }
 }
 
