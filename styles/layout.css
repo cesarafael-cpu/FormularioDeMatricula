@@ -1,7 +1,9 @@
 #app {
-  display: grid;
+  display: flex;
   grid-template-columns: 51.25% 48.75%;
   height: 100vh;
+  align-items: center;
+  justify-content: center;
 
   overflow: hidden;
 }
@@ -23,9 +25,9 @@ main {
     margin-bottom: 24px;
   }
 
-  & .h1 {
+  & h1 {
     font: 600 24px/125% var(--font-family);
-    margin-bottom: 8px
+    margin-bottom: 1rem;
   }
 }
 

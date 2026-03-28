@@ -46,10 +46,11 @@
 
 body {
   overflow: hidden;
-
+  
   font: var(--text);
+  font: var(--tex-sm);
   font: var(--text-secondary);
-
+  
 }
 
 h1, h2 {
