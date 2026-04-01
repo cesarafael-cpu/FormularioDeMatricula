@@ -29,10 +29,24 @@ input[type="date"]:focus-within {
 
 input[type="date"] {
   position: relative;
-
+  
+  
   &::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    background: url(../../assets/Icons/calendar-03.svg) center/contain;
+    right: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
   }
 }
+
 
 
 /* .input-date {
@@ -53,4 +67,21 @@ input[type="date"] {
   
   select {
     background: url(../../assets/Icons/arrow-down-01.svg) no-repeat calc(100% - 1rem);
+}
+
+.address .flex {
+  gap: 1.25rem;
+}
+
+.input-wrapper:has([disabled]) {
+  opacity: 0.5;
+}
+
+input {
+  &[disabled] {
+    background: var(--surface-disabled);
+    cursor: not-allowed;
+    border: 1px solid var(--stroke-default);
+    color: var(--text-primary);
+  }
 }
