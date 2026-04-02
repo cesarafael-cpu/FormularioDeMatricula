@@ -1,42 +1,85 @@
 #app {
+  /* Define o elemento como um contêiner com layout flexível (flex) */
   display: flex;
-  grid-template-columns: 51.25% 48.75%;
+
+  /* grid-template-columns: 51.25% 48.75%; */
+  /* Define o flex para ocupar espaço disponível automaticamente */
+  flex: auto;
+
+  /* Define a largura como 100% da viewport */
+  width: 100%;
+
+  /* Define a altura como 100% da altura da viewport */
   height: 100vh;
+
+  /* Alinha os itens filhos ao centro verticalmente */
   align-items: center;
+
+  /* Alinha o conteúdo ao centro horizontalmente */
   justify-content: center;
 
+
+  /* Esconde qualquer conteúdo que ultrapassar os limites do contêiner */
   overflow: hidden;
 }
 
 main {
+  /* Permite rolagem automática quando o conteúdo ultrapassar os limites */
   overflow: auto;
+
+  /* Define espaçamento interno de 4rem em todos os lados */
   padding: 4rem;
 
-  & .main-container {
-    max-width: 33rem;
-    margin-left: auto;
+  /* Define a altura como 100% da viewport */
+  height: 100vh;
 
-  }
-
+  /* Define a largura do elemento como 51.25% do contêiner pai */
+  width: 51.25%;
+  
   & .back {
+    /* Define o layout como flexível */
     display: flex;
+
+    /* Alinha os itens filhos ao centro verticalmente */
     align-items: center;
+
+    /* Define espaço de 8px entre os itens filhos */
     gap: 8px;
+
+    /* Define espaço inferior de 24px */
     margin-bottom: 24px;
   }
 
   & h1 {
+    /* Define: peso de fonte (600), tamanho (24px), altura da linha (125%), e família da fonte */
     font: 600 24px/125% var(--font-family);
+
+    /* Define espaço inferior de 1rem */
     margin-bottom: 1rem;
   }
 }
 
 aside {
+  /* Define espaçamento interno de 4rem em todos os lados */
   padding: 4rem;
+
+  /* Define a cor de fundo usando a variável CSS --stroke-default */
   background-color: var(--stroke-default);
 
+  /* Esconde qualquer conteúdo que ultrapassar os limites do contêiner */
+  overflow: hidden;
+
+  /* Define a altura como 100% da viewport */
+  height: 100vh;
+
+  /* Define a largura do elemento como 48.75% do contêiner pai */
+  width: 48.75%;
+
   & .aside-container {
+    /* Define a largura máxima como 31rem */
     max-width: 31rem;
+    
+    /* Alinha o elemento para a esquerda definindo margem direita automática */
     margin-right: auto;
   }
 }
