@@ -1,0 +1,123 @@
+/* Estilos base para todos os campos de entrada */
+input, textarea, select {
+  appearance: none; /* Remove o estilo padrão do navegador */
+  width: 100%; /* Ocupa toda a largura disponível */
+  border-radius: .5rem; /* Cria bordas arredondadas (0.5rem = 8px) */
+  border: 1px solid var(--stroke-default); /* Borda usando cor de stroke padrão */
+  padding: .75rem 1rem; /* Espaço interno (vertical 12px, horizontal 16px) */
+
+  font: var(--text); /* Aplica fonte padrão de texto */
+}
+
+/* Estilos para as labels dos campos */
+label {
+  font: var(--text-sm); /* Fonte menor para labels */
+  color: var(--text-secondary); /* Cor de texto secundária */
+
+  display: block; /* Faz a label ocupar toda a linha */
+  margin-bottom: .25rem; /* Espaço abaixo da label (4px) */
+}
+
+/* Estilos quando o campo de entrada recebe foco (é clicado) */
+input:focus,
+select:focus,
+textarea:focus,
+input[type="date"]:focus-within {
+  outline: .25rem solid var(--surface-secondary); /* Contorno ao redor do campo */
+  border: .125rem solid var(--stroke-highlight); /* Borda com cor de destaque */
+  outline-offset: .1px; /* Pequeno espaço entre o contorno e a borda */
+}
+
+/* Estilos especiais para campos de data */
+input[type="date"] {
+  position: relative; /* Necessário para posicionar o ícone absoluto */
+  
+  
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0; /* Esconde o ícone de calendário padrão do navegador */
+  }
+
+  &::before {
+    content: ""; /* Cria um pseudo-elemento para o ícone customizado */
+    position: absolute; /* Posiciona de forma absoluta dentro do input */
+    background: url(../../assets/Icons/calendar-03.svg) center/contain; /* Imagem SVG do calendário */
+    right: 1rem; /* Posiciona a 16px da direita */
+    width: 1.25rem; /* Largura do ícone (20px) */
+    height: 1.25rem; /* Altura do ícone (20px) */
+    top: 50%; /* Centraliza verticalmente */
+    transform: translateY(-50%); /* Ajusta para centralizar corretamente */
+  }
+}
+
+/* Wrapper para campo de data com posicionamento relativo */
+.input-date {
+  position: relative; /* Contexto de posicionamento para elementos filhos */
+}
+
+/* Pseudo-elemento para exibir ícone de calendário customizado */
+.input-date::before {
+  background: url(../../assets/icons/calendar-03.svg) center/contain; /* Imagem SVG do calendário */
+  content: ""; /* Cria o pseudo-elemento */
+  position: relative; /* Posicionamento relativo */
+  right: 1rem; /* Desloca para a esquerda (16px) */
+  width: 1.25rem; /* Largura do ícone (20px) */
+  height: 1.25rem; /* Altura do ícone (20px) */
+
+  top: 50%; /* Tenta centralizar verticalmente */
+  transform: translateY(-50%); /* Ajusta a posição vertical */
+}
+
+/* Estilos para campos de seleção (dropdowns) */
+select {
+  background: url(../../assets/Icons/arrow-down-01.svg) no-repeat calc(100% - 1rem); /* Adiciona ícone de seta no final */
+}
+
+/* Espaçamento entre elementos em grupos de endereço */
+.address .flex {
+  gap: 1.25rem; /* Espaço de 20px entre os elementos flex */
+}
+
+/* Wrapper de input que contém um campo desabilitado fica com opacidade reduzida */
+.input-wrapper:has([disabled]) {
+  opacity: 0.5; /* Deixa o elemento 50% transparente para indicar desabilitação */
+}
+
+/* Estilos variados para inputs */
+input {
+  /* Estilos para input desabilitado */
+  &[disabled] {
+    background: var(--surface-disabled); /* Cor de fundo para campo desabilitado */
+    cursor: not-allowed; /* Cursor muda para indicar que não pode interagir */
+    border: 1px solid var(--stroke-default); /* Mantém a borda padrão */
+    color: var(--text-primary); /* Cor do texto */
+  }
+
+  /* Estilos para input com valor inválido */
+  &:invalid {
+    border: 0.125rem solid var(--semantic-error); /* Borda vermelha para indicar erro */
+  }
+
+  /* Estilos para textos pequenos de ajuda (helper text) */
+  & + small {
+    font: var(--text-sm); /* Fonte pequena */
+    color: #78716C; /* Cor cinza */
+    display: inline-block; /* Permite espaçamento */
+    margin-top: .25rem; /* Espaço acima (4px) */
+  }
+
+  /* Estilos para mensagem de erro quando input é obrigatório */
+  &[required] + .error {
+    display: flex; /* Usa flexbox para alinhamento */
+    align-items: center; /* Centraliza itens verticalmente */
+    gap: .25rem; /* Espaço entre ícone e texto (4px) */
+
+    font: var(--text-sm); /* Fonte pequena */
+    color: var(--semantic-error); /* Cor vermelha para erro */
+    margin-top: .25rem; /* Espaço acima (4px) */
+  }
+
+  /* Esconde mensagem de erro quando input não está em foco e é válido */
+  :not(:focus):valid + .error {
+    display: none; /* Não exibe a mensagem */
+  }
+}
