@@ -4,9 +4,8 @@ label + .radio-wrapper {
 
 .radio-wrapper {
   display: flex;
-  /* grid-template-columns: repeat(auto-fit, minmax 7.5rem, 1fr);*/
-  gap: 1rem;
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, min-width 7.5rem);
+  gap: 1.5rem;
 }
 
 .radio-inner {
@@ -55,8 +54,8 @@ label + .radio-wrapper {
   width: 100%;
   height: 100%;
   position: relative;
-  /* align-self: flex-start; */
-  /* justify-self: flex-start; */
+  /* align-self: flex-start;
+  justify-self: flex-start; */
  
 }
 
@@ -70,8 +69,8 @@ label + .radio-wrapper {
 .radio-image label {
   font-size: 0.875rem;
   cursor: pointer;
-   
 }
+   
 
 .radio-image input {
   position: absolute; 
@@ -88,7 +87,9 @@ label + .radio-wrapper {
   appearance: none;
   /* border: 2px solid var(--stroke-default); */
   background-color: transparent;
+} 
+
+
  
   
-} 
 
