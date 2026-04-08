@@ -3,7 +3,8 @@ input, textarea, select {
   appearance: none; /* Remove o estilo padrão do navegador */
   width: 100%; /* Ocupa toda a largura disponível */
   border-radius: .5rem; /* Cria bordas arredondadas (0.5rem = 8px) */
-  border: 1px solid var(--stroke-default); /* Borda usando cor de stroke padrão */
+  border: 2px solid transparent; /* Borda transparente para evitar mudanças de layout ao focar */
+  outline: 1px solid var(--stroke--default); /* Contorno para indicar o campo ativo */
   padding: .75rem 1rem; /* Espaço interno (vertical 12px, horizontal 16px) */
 
   font: var(--text); /* Aplica fonte padrão de texto */
@@ -24,7 +25,7 @@ select:focus,
 textarea:focus,
 input[type="date"]:focus-within {
   outline: .25rem solid var(--surface-secondary); /* Contorno ao redor do campo */
-  border: .125rem solid var(--stroke-highlight); /* Borda com cor de destaque */
+  border-color: var(--stroke-highlight); /* Borda com cor de destaque */
   outline-offset: .1px; /* Pequeno espaço entre o contorno e a borda */
 }
 
