@@ -64,7 +64,7 @@ aside {
   padding: 4rem;
 
   /* Define a cor de fundo usando a variável CSS --stroke-default */
-  background-color: var(--stroke-default);
+  background-color: var(--surface-secondary);
 
   /* Esconde qualquer conteúdo que ultrapassar os limites do contêiner */
   overflow: hidden;
